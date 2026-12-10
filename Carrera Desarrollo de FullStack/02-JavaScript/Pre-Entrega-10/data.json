@@ -1,0 +1,7 @@
+[
+  { "id": 1, "nombre": "Administrador", "activo": true },
+  { "id": 2, "nombre": "Acceso general", "activo": true },
+  { "id": 3, "nombre": "Invitado", "activo": true },
+  { "id": 4, "nombre": "Soporte", "activo": true },
+  { "id": 5, "nombre": "Personal", "activo": false }
+]

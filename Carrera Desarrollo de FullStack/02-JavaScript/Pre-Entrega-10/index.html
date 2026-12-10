@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de usuarios | Pre-entrega 10</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<script src="https://cdn.jsdelivr.net/npm/toastify-js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body><main class="contenedor">
+<header><p class="etiqueta">PROYECTO INTEGRADOR · JAVASCRIPT</p><h1>Simulador de usuarios</h1><p>Administrá usuarios, sus contraseñas y el estado de cada cuenta.</p></header>
+<section id="estado-carga" class="aviso estado-carga" aria-live="polite">Cargando usuarios...</section>
+<section id="aviso-inicial" class="aviso" aria-live="polite" hidden></section><section id="mensaje" class="mensaje" aria-live="polite"></section>
+<section class="resumen"><article><span>Total</span><strong id="total-usuarios">0</strong></article><article><span>Activos</span><strong id="usuarios-activos">0</strong></article><article><span>Inactivos</span><strong id="usuarios-inactivos">0</strong></article></section>
+<section class="panel"><h2>Agregar usuario</h2><form id="formulario-usuario" class="formulario">
+<label for="nombre">Nombre de usuario</label><input id="nombre" name="nombre" type="text" minlength="2" maxlength="40" required placeholder="Ej.: Franco">
+<label for="contrasena">Contraseña</label><input id="contrasena" name="contrasena" type="password" minlength="4" required placeholder="Mínimo 4 caracteres" autocomplete="new-password">
+<button id="btn-agregar" type="submit" disabled>Agregar usuario</button></form><p class="ayuda">La contraseña se guarda como parte de los datos del simulador en este navegador.</p></section>
+<section class="panel"><div class="cabecera-lista"><div><h2>Usuarios registrados</h2><p>Buscá, filtrá y administrá las cuentas.</p></div><button id="btn-vaciar" class="secundario" type="button" disabled>Vaciar lista</button></div>
+<div class="controles"><label class="sr" for="busqueda">Buscar usuario</label><input id="busqueda" type="search" placeholder="Buscar por nombre..." disabled><label class="sr" for="filtro-estado">Filtrar por estado</label><select id="filtro-estado" disabled><option value="todos">Todos los estados</option><option value="activos">Activos</option><option value="inactivos">Inactivos</option></select></div>
+<ul id="lista-usuarios" class="lista"></ul><p id="sin-resultados" class="sin-resultados" hidden>No hay usuarios para mostrar.</p></section>
+<section class="panel"><h2>Manejo de errores</h2><p>Este botón permite comprobar la notificación de error y que el bloque <code>finally</code> finalice la operación.</p><button id="btn-probar-error" class="secundario" type="button" disabled>Probar manejo de errores</button></section>
+<footer>Pre-entrega 10 · APIs, peticiones y librerías</footer></main></body></html>
