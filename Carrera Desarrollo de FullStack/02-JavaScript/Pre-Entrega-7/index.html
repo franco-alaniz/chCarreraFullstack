@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulador de control de acceso y gestión de usuarios.">
+    <title>Control de Acceso | Simulador</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/main.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <div class="marca">
+                <span class="marca-icono">◆</span>
+                <div>
+                    <h1>Control de Acceso</h1>
+                    <p>Simulador de usuarios autorizados</p>
+                </div>
+            </div>
+            <span class="estado-sistema">
+                <span class="punto-activo"></span>
+                Sistema operativo
+            </span>
+        </div>
+    </header>
+
+    <main class="contenedor principal">
+        <section class="bienvenida">
+            <div>
+                <p class="sobre-titulo">PANEL DE ADMINISTRACIÓN</p>
+                <h2>Gestión de usuarios</h2>
+                <p class="descripcion">
+                    Administrá los usuarios autorizados y comprobá sus permisos de acceso.
+                </p>
+            </div>
+        </section>
+
+        <section class="resumen" aria-label="Resumen de usuarios">
+            <article class="tarjeta-resumen">
+                <span class="resumen-etiqueta">Usuarios registrados</span>
+                <strong id="total-usuarios">0</strong>
+            </article>
+            <article class="tarjeta-resumen">
+                <span class="resumen-etiqueta">Usuarios activos</span>
+                <strong id="total-activos">0</strong>
+            </article>
+            <article class="tarjeta-resumen">
+                <span class="resumen-etiqueta">Usuarios inactivos</span>
+                <strong id="total-inactivos">0</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-titulo">
+                <div>
+                    <h2>Registrar usuario</h2>
+                    <p>Completá los datos para agregar un nuevo acceso.</p>
+                </div>
+            </div>
+
+            <form id="formulario-usuario" class="formulario">
+                <div class="campo">
+                    <label for="nombre">Nombre del usuario</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej: Administrador"
+                        minlength="2"
+                        maxlength="40"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="clave">Clave de acceso</label>
+                    <input
+                        type="password"
+                        id="clave"
+                        name="clave"
+                        placeholder="Ingresá una clave"
+                        minlength="4"
+                        maxlength="40"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton boton-principal">
+                    <span>＋</span> Agregar usuario
+                </button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-titulo panel-titulo-listado">
+                <div>
+                    <h2>Usuarios registrados</h2>
+                    <p>Consultá, filtrá y administrá los permisos.</p>
+                </div>
+
+                <div class="buscador">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="busqueda"
+                        placeholder="Buscar usuario..."
+                        aria-label="Buscar usuario"
+                    >
+                </div>
+            </div>
+
+            <div id="mensaje" class="mensaje" role="status" aria-live="polite"></div>
+
+            <div id="contenedor-usuarios" class="lista-usuarios">
+                <!-- Los usuarios se generan dinámicamente desde JavaScript -->
+            </div>
+        </section>
+
+        <section class="panel panel-acceso">
+            <div class="panel-titulo">
+                <div>
+                    <h2>Probar control de acceso</h2>
+                    <p>Comprobá si una clave está autorizada.</p>
+                </div>
+            </div>
+
+            <form id="formulario-acceso" class="formulario formulario-acceso">
+                <div class="campo">
+                    <label for="clave-prueba">Clave de acceso</label>
+                    <input
+                        type="password"
+                        id="clave-prueba"
+                        placeholder="Ingresá la clave para validar"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="boton boton-secundario">
+                    Verificar acceso
+                </button>
+            </form>
+
+            <div id="resultado-acceso" class="resultado-acceso" role="status" aria-live="polite">
+                Esperando una clave para verificar.
+            </div>
+        </section>
+
+        <footer class="pie">
+            <p>Simulador de Control de Acceso · Pre-Entrega 7 · JavaScript</p>
+        </footer>
+    </main>
+</body>
+</html>
