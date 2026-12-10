@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador de usuarios con persistencia de datos mediante localStorage.">
+  <title>Pre-Entrega 8 | Gestión de usuarios</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor encabezado__contenido">
+      <a class="marca" href="./index.html" aria-label="Inicio">
+        <span class="marca__icono">U</span>
+        <span>Panel de usuarios</span>
+      </a>
+      <span class="estado-storage"><span class="estado-storage__punto"></span> Guardado local activado</span>
+    </div>
+  </header>
+
+  <main class="contenedor principal">
+    <section class="presentacion">
+      <p class="sobrelinea">PRE-ENTREGA 8 · JAVASCRIPT</p>
+      <h1>Gestión de usuarios</h1>
+      <p class="presentacion__texto">Administrá los usuarios y conservá los cambios aunque cierres o actualices la página.</p>
+    </section>
+
+    <section class="resumen" aria-label="Resumen de usuarios">
+      <article class="tarjeta-resumen">
+        <span class="tarjeta-resumen__etiqueta">Total de usuarios</span>
+        <strong id="totalUsuarios">0</strong>
+      </article>
+      <article class="tarjeta-resumen">
+        <span class="tarjeta-resumen__etiqueta">Activos</span>
+        <strong id="usuariosActivos">0</strong>
+      </article>
+      <article class="tarjeta-resumen">
+        <span class="tarjeta-resumen__etiqueta">Inactivos</span>
+        <strong id="usuariosInactivos">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel__encabezado">
+        <div>
+          <p class="sobrelinea">NUEVO REGISTRO</p>
+          <h2>Agregar usuario</h2>
+        </div>
+      </div>
+      <form id="formularioUsuario" class="formulario" novalidate>
+        <div class="campo">
+          <label for="nombreUsuario">Nombre del usuario</label>
+          <input id="nombreUsuario" name="nombre" type="text" maxlength="40" placeholder="Ej.: Martina López" autocomplete="off" required>
+        </div>
+        <button class="boton boton--principal" type="submit">Agregar usuario</button>
+      </form>
+      <p id="mensajeFormulario" class="mensaje" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="lista-encabezado">
+        <div>
+          <p class="sobrelinea">REGISTROS GUARDADOS</p>
+          <h2>Usuarios</h2>
+        </div>
+        <button id="vaciarUsuarios" class="boton boton--peligro boton--secundario" type="button">Vaciar lista</button>
+      </div>
+
+      <div class="herramientas">
+        <div class="campo campo--busqueda">
+          <label for="buscarUsuario">Buscar usuario</label>
+          <input id="buscarUsuario" type="search" placeholder="Escribí un nombre..." autocomplete="off">
+        </div>
+        <div class="campo campo--filtro">
+          <label for="filtroEstado">Filtrar por estado</label>
+          <select id="filtroEstado">
+            <option value="todos">Todos</option>
+            <option value="activos">Activos</option>
+            <option value="inactivos">Inactivos</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listaUsuarios" class="lista-usuarios" aria-live="polite"></div>
+      <p id="estadoLista" class="estado-lista"></p>
+    </section>
+
+    <p class="nota-persistencia"><span aria-hidden="true">●</span> Los cambios se guardan en este navegador mediante localStorage. No se almacenan contraseñas ni datos sensibles.</p>
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto integrador · Desarrollo Full Stack · JavaScript</p>
+  </footer>
+</body>
+</html>
